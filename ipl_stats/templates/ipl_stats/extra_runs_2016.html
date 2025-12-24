@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Top 10 Economical Bowlers (2015)</title>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+</head>
+<body>
+
+<h2>Top 10 Economical Bowlers – IPL 2015</h2>
+
+<div id="container" style="width:80%; height:400px;"></div>
+
+<script>
+fetch('/api/economy-2015/')
+  .then(res => res.json())
+  .then(data => {
+
+    const bowlers = data.map(d => d.bowler);
+    const economy = data.map(d => d.economy);
+
+    Highcharts.chart('container', {
+      chart: { type: 'column' },
+      title: { text: 'Top 10 Economical Bowlers (2015)' },
+      xAxis: { categories: bowlers },
+      yAxis: { title: { text: 'Economy Rate' } },
+      series: [{
+        name: 'Economy',
+        data: economy
+      }]
+    });
+  });
+</script>
+
+</body>
+</html>

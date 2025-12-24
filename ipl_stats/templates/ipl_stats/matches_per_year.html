@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Matches Per Year</title>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+</head>
+<body>
+
+<h2>Matches Played Per Year (IPL)</h2>
+
+<div id="container" style="width:80%; height:400px;"></div>
+
+<script>
+    fetch('/api/matches-per-year/')
+        .then(response => response.json())
+        .then(data => {
+
+            const years = data.map(item => item.season);
+            const matches = data.map(item => item.total_matches);
+
+            Highcharts.chart('container', {
+                chart: { type: 'column' },
+                title: { text: 'IPL Matches Per Year' },
+                xAxis: {
+                    categories: years,
+                    title: { text: 'Season' }
+                },
+                yAxis: {
+                    title: { text: 'Number of Matches' }
+                },
+                series: [{
+                    name: 'Matches',
+                    data: matches
+                }]
+            });
+        });
+</script>
+
+</body>
+</html>

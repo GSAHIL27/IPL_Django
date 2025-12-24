@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IPL Analytics Charts</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin: 15px 0;
+        }
+
+        a {
+            display: block;
+            padding: 15px;
+            background-color: #f0f2f5;
+            text-decoration: none;
+            color: #333;
+            border-radius: 6px;
+            transition: background-color 0.2s ease;
+            font-size: 16px;
+        }
+
+        a:hover {
+            background-color: #e0e4e9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>IPL Analytics Charts</h1>
+    <p>Select a chart to view detailed analysis</p>
+
+    <ul>
+        <li>
+            <a href="/api/charts/matches-per-year/">
+                Matches Played Per Year
+            </a>
+        </li>
+
+        <li>
+            <a href="/api/charts/matches-won-per-team-year/">
+                Matches Won Per Team Per Year
+            </a>
+        </li>
+
+        <li>
+            <a href="/api/charts/extra-runs-2016/">
+                Extra Runs Conceded (2016)
+            </a>
+        </li>
+
+        <li>
+            <a href="/api/charts/economy-2015/">
+                Top 10 Economical Bowlers (2015)
+            </a>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
